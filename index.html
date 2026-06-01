@@ -1,0 +1,1058 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yogesh S S — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050a12;
+  --bg2:#0a1220;
+  --bg3:#0d1829;
+  --blue:#00d4ff;
+  --green:#00ff88;
+  --dim:#1a2740;
+  --text:#e8f4ff;
+  --muted:#6a8aaa;
+  --card:#0d1829;
+  --border:#1a3050;
+  --font-head:'Syne',sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-mono);
+  font-size:14px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* CANVAS */
+#particles-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:0.5;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(5,10,18,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+}
+.nav-logo{
+  font-family:var(--font-head);
+  font-size:18px;font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:12px;text-decoration:none;
+  letter-spacing:1px;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--blue)}
+.nav-viewer{
+  background:var(--dim);border:1px solid var(--border);
+  padding:4px 10px;border-radius:4px;
+  font-size:11px;color:var(--blue);
+  display:flex;align-items:center;gap:6px;
+}
+.dot-live{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green);
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+
+/* MAIN SECTIONS */
+main{position:relative;z-index:1}
+section{padding:80px 2rem;max-width:960px;margin:0 auto}
+section:first-child{padding-top:120px}
+
+.section-label{
+  font-size:11px;letter-spacing:3px;color:var(--blue);
+  text-transform:uppercase;margin-bottom:8px;
+}
+h2.section-title{
+  font-family:var(--font-head);font-size:32px;font-weight:800;
+  color:var(--text);margin-bottom:2rem;
+}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;padding-top:80px;
+}
+.hero-status{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--dim);border:1px solid var(--border);
+  padding:6px 14px;border-radius:20px;
+  font-size:12px;color:var(--green);margin-bottom:2rem;
+}
+.hero-name{
+  font-family:var(--font-head);
+  font-size:clamp(42px,7vw,80px);
+  font-weight:800;line-height:1.05;
+  background:linear-gradient(135deg,var(--text) 0%,var(--blue) 60%,var(--green) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:1rem;
+}
+.hero-roles{height:28px;overflow:hidden;margin-bottom:1.5rem}
+.hero-roles-inner{animation:roleSlide 8s infinite}
+@keyframes roleSlide{
+  0%,20%{transform:translateY(0)}
+  33%,53%{transform:translateY(-28px)}
+  66%,86%{transform:translateY(-56px)}
+  100%{transform:translateY(0)}
+}
+.hero-role{
+  height:28px;display:flex;align-items:center;
+  font-size:16px;color:var(--blue);letter-spacing:1px;
+}
+.hero-tagline{
+  font-size:13px;color:var(--muted);
+  letter-spacing:2px;margin-bottom:2.5rem;
+}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  padding:10px 22px;border-radius:4px;
+  font-family:var(--font-mono);font-size:12px;
+  letter-spacing:1px;cursor:pointer;
+  text-decoration:none;display:inline-flex;
+  align-items:center;gap:8px;transition:all 0.2s;
+  border:none;
+}
+.btn-primary{
+  background:var(--blue);color:#050a12;font-weight:700;
+}
+.btn-primary:hover{background:var(--green);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;border:1px solid var(--blue);
+  color:var(--blue);
+}
+.btn-outline:hover{background:rgba(0,212,255,0.1);transform:translateY(-2px)}
+.btn-ghost{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);
+}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+/* GLASS CARD */
+.glass{
+  background:rgba(13,24,41,0.7);
+  border:1px solid var(--border);
+  border-radius:8px;
+  backdrop-filter:blur(10px);
+}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media(max-width:640px){.about-grid{grid-template-columns:1fr}}
+.about-text{color:var(--text);line-height:1.8;font-size:13px;margin-bottom:1.5rem}
+.about-card{padding:1.5rem}
+.about-card h3{
+  font-family:var(--font-head);font-size:14px;
+  color:var(--blue);margin-bottom:1rem;letter-spacing:1px;
+}
+.edu-item{margin-bottom:12px}
+.edu-name{font-weight:700;color:var(--text);font-size:13px}
+.edu-sub{color:var(--muted);font-size:12px}
+.edu-badge{
+  display:inline-block;background:rgba(0,255,136,0.1);
+  border:1px solid rgba(0,255,136,0.3);
+  color:var(--green);padding:2px 8px;border-radius:3px;
+  font-size:11px;margin-top:4px;
+}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.skill-cat{padding:1.5rem}
+.skill-cat h3{
+  font-family:var(--font-head);font-size:13px;
+  color:var(--green);margin-bottom:1rem;letter-spacing:1px;
+}
+.skill-item{margin-bottom:12px}
+.skill-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.skill-bar{height:4px;background:var(--dim);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;border-radius:2px;transition:width 1s ease}
+.bar-blue{background:linear-gradient(90deg,var(--blue),var(--green))}
+.bar-green{background:var(--green)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.proj-card{padding:1.5rem;cursor:pointer;transition:border-color 0.2s,transform 0.2s}
+.proj-card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.proj-icon{
+  width:44px;height:44px;border-radius:6px;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:1rem;
+}
+.proj-title{
+  font-family:var(--font-head);font-size:15px;font-weight:700;
+  color:var(--text);margin-bottom:8px;
+}
+.proj-desc{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:12px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{
+  background:var(--dim);border:1px solid var(--border);
+  padding:3px 8px;border-radius:3px;
+  font-size:10px;color:var(--muted);letter-spacing:0.5px;
+}
+.proj-links{display:flex;gap:8px}
+
+/* RESEARCH */
+.research-timeline{position:relative;padding-left:28px}
+.research-timeline::before{
+  content:'';position:absolute;left:10px;top:0;bottom:0;
+  width:1px;background:var(--border);
+}
+.research-item{
+  position:relative;margin-bottom:2rem;
+}
+.research-item::before{
+  content:'';position:absolute;left:-22px;top:6px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--blue);border:2px solid var(--bg);
+}
+.research-item h3{
+  font-family:var(--font-head);font-size:14px;
+  color:var(--blue);margin-bottom:6px;
+}
+.research-item p{color:var(--muted);font-size:12px;line-height:1.7}
+.research-topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.topic-badge{
+  background:rgba(0,212,255,0.08);
+  border:1px solid rgba(0,212,255,0.25);
+  color:var(--blue);padding:4px 10px;border-radius:3px;font-size:11px;
+}
+
+/* EXPERIENCE */
+.exp-timeline{position:relative;padding-left:28px}
+.exp-timeline::before{
+  content:'';position:absolute;left:10px;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,var(--blue),var(--green));
+}
+.exp-item{
+  position:relative;margin-bottom:2.5rem;
+}
+.exp-dot{
+  position:absolute;left:-23px;top:4px;
+  width:12px;height:12px;border-radius:50%;
+  border:2px solid var(--blue);background:var(--bg);
+}
+.exp-date{font-size:11px;color:var(--muted);margin-bottom:4px;letter-spacing:1px}
+.exp-role{
+  font-family:var(--font-head);font-size:16px;font-weight:700;
+  color:var(--text);margin-bottom:4px;
+}
+.exp-org{font-size:12px;color:var(--blue);margin-bottom:8px}
+.exp-tags{display:flex;flex-wrap:wrap;gap:6px}
+.exp-tag{
+  background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);
+  color:var(--green);padding:3px 8px;border-radius:3px;font-size:11px;
+}
+
+/* ACHIEVEMENTS */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.ach-card{
+  padding:1.25rem;text-align:center;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.ach-card:hover{border-color:var(--green);transform:translateY(-3px)}
+.ach-icon{font-size:28px;margin-bottom:10px}
+.ach-title{
+  font-family:var(--font-head);font-size:13px;font-weight:700;
+  color:var(--text);margin-bottom:4px;
+}
+.ach-sub{font-size:11px;color:var(--muted)}
+
+/* GITHUB */
+.github-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:20px}
+.gh-stat{padding:1.25rem;text-align:center}
+.gh-num{
+  font-family:var(--font-head);font-size:28px;font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.gh-label{font-size:12px;color:var(--muted);margin-top:4px}
+.lang-grid{display:flex;flex-wrap:wrap;gap:10px}
+.lang-badge{
+  background:var(--dim);border:1px solid var(--border);
+  padding:6px 14px;border-radius:4px;font-size:12px;color:var(--text);
+  display:flex;align-items:center;gap:6px;
+}
+.lang-dot{width:8px;height:8px;border-radius:50%}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:1.5rem}
+.search-input{
+  width:100%;background:var(--bg2);
+  border:1px solid var(--border);border-radius:6px;
+  padding:12px 48px 12px 16px;
+  color:var(--text);font-family:var(--font-mono);font-size:13px;
+  outline:none;transition:border-color 0.2s;
+}
+.search-input:focus{border-color:var(--blue)}
+.search-input::placeholder{color:var(--muted)}
+.search-icon{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:16px;pointer-events:none;
+}
+.search-result{
+  background:var(--card);border:1px solid var(--border);border-radius:6px;
+  padding:1.25rem;min-height:60px;font-size:13px;color:var(--text);
+  line-height:1.7;
+}
+.search-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+.suggest-btn{
+  background:var(--dim);border:1px solid var(--border);
+  padding:5px 12px;border-radius:20px;
+  font-family:var(--font-mono);font-size:11px;color:var(--muted);
+  cursor:pointer;transition:all 0.2s;
+}
+.suggest-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* CHAT */
+.chat-box{
+  border:1px solid var(--border);border-radius:8px;overflow:hidden;
+}
+.chat-header{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:12px 16px;display:flex;align-items:center;gap:10px;
+}
+.chat-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--green));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#050a12;
+}
+.chat-name{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--text)}
+.chat-status{font-size:11px;color:var(--green)}
+.chat-messages{
+  height:260px;overflow-y:auto;padding:16px;
+  display:flex;flex-direction:column;gap:12px;
+  background:var(--bg);
+}
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-track{background:transparent}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.msg{display:flex;gap:8px;max-width:85%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-bubble{
+  padding:8px 14px;border-radius:6px;
+  font-size:12px;line-height:1.6;
+}
+.msg.bot .msg-bubble{
+  background:var(--bg2);border:1px solid var(--border);color:var(--text);
+}
+.msg.user .msg-bubble{
+  background:rgba(0,212,255,0.15);border:1px solid rgba(0,212,255,0.3);
+  color:var(--blue);
+}
+.chat-input-row{
+  display:flex;gap:10px;padding:12px 16px;
+  background:var(--bg2);border-top:1px solid var(--border);
+}
+.chat-input{
+  flex:1;background:var(--bg);border:1px solid var(--border);
+  border-radius:4px;padding:8px 12px;
+  color:var(--text);font-family:var(--font-mono);font-size:12px;
+  outline:none;
+}
+.chat-input:focus{border-color:var(--blue)}
+.chat-send{
+  background:var(--blue);color:#050a12;border:none;
+  padding:8px 16px;border-radius:4px;cursor:pointer;
+  font-family:var(--font-mono);font-size:12px;font-weight:700;
+}
+.chat-send:hover{background:var(--green)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem}
+@media(max-width:640px){.contact-grid{grid-template-columns:1fr}}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px;letter-spacing:1px;text-transform:uppercase}
+.form-control{
+  width:100%;background:var(--bg2);
+  border:1px solid var(--border);border-radius:4px;
+  padding:10px 14px;color:var(--text);
+  font-family:var(--font-mono);font-size:13px;
+  outline:none;resize:none;transition:border-color 0.2s;
+}
+.form-control:focus{border-color:var(--blue)}
+.form-control::placeholder{color:var(--muted)}
+.social-list{display:flex;flex-direction:column;gap:12px}
+.social-item{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;
+  border:1px solid var(--border);border-radius:6px;
+  text-decoration:none;color:var(--text);
+  transition:border-color 0.2s,background 0.2s;
+}
+.social-item:hover{border-color:var(--blue);background:rgba(0,212,255,0.05)}
+.social-icon{
+  width:36px;height:36px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.si-github{background:rgba(255,255,255,0.1);color:#fff}
+.si-linkedin{background:rgba(0,119,181,0.2);color:#0077b5}
+.si-email{background:rgba(0,212,255,0.1);color:var(--blue)}
+.si-location{background:rgba(0,255,136,0.1);color:var(--green)}
+.social-text small{display:block;color:var(--muted);font-size:11px}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem;text-align:center;
+  position:relative;z-index:1;
+}
+.footer-quote{
+  font-family:var(--font-head);font-size:14px;
+  color:var(--muted);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.footer-quote span{
+  background:linear-gradient(135deg,var(--blue),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.footer-copy{font-size:11px;color:var(--muted)}
+.waveform{display:flex;align-items:center;justify-content:center;gap:3px;margin-bottom:1.5rem}
+.wave-bar{
+  width:3px;border-radius:2px;
+  background:linear-gradient(to top,var(--blue),var(--green));
+  animation:wave 1.2s ease-in-out infinite;
+}
+@keyframes wave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(2.5)}}
+
+/* KONAMI */
+#engineer-mode{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(5,10,18,0.97);
+  align-items:center;justify-content:center;flex-direction:column;
+}
+#engineer-mode.active{display:flex}
+.em-title{
+  font-family:var(--font-head);font-size:32px;font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:1rem;animation:glitch 3s infinite;
+}
+@keyframes glitch{
+  0%,95%,100%{transform:none;text-shadow:none}
+  96%{transform:translateX(-3px);text-shadow:-3px 0 var(--green)}
+  97%{transform:translateX(3px);text-shadow:3px 0 var(--blue)}
+  98%{transform:none}
+}
+.em-sub{color:var(--muted);font-size:13px;margin-bottom:2rem;letter-spacing:2px}
+.em-close{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);padding:8px 20px;border-radius:4px;
+  font-family:var(--font-mono);cursor:pointer;font-size:12px;
+}
+.em-canvas-wrap{width:340px;height:200px;position:relative;margin-bottom:2rem;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--bg2)}
+
+/* MOBILE NAV */
+@media(max-width:640px){
+  .nav-links{display:none}
+  section{padding:60px 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">YSS</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#search">Search</a></li>
+    <li><a href="#chat">Yogi AI</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-viewer">
+    <div class="dot-live"></div>
+    <span id="viewer-count">···</span> viewers
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-status">
+    <div class="dot-live"></div>
+    Open to opportunities
+  </div>
+  <h1 class="hero-name">Yogesh S S</h1>
+  <div class="hero-roles">
+    <div class="hero-roles-inner">
+      <div class="hero-role">⚡ Embedded Systems Engineer</div>
+      <div class="hero-role">🌐 IoT Developer</div>
+      <div class="hero-role">🛰️ GNSS Security Researcher</div>
+    </div>
+  </div>
+  <p class="hero-tagline">" Design. Code. Innovate. "</p>
+  <div class="hero-btns">
+    <a href="mailto:sivakumarkyogesh@gmail.com" class="btn btn-primary">✉ Contact Me</a>
+    <a href="#projects" class="btn btn-outline">⚙ View Projects</a>
+    <a href="https://github.com/Yogesh-77" target="_blank" class="btn btn-ghost">⌥ GitHub</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// about</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid">
+    <div>
+      <p class="about-text">I am an Electronics and Communication Engineering student at Sri Ramakrishna Engineering College with strong interests in <strong style="color:var(--blue)">Embedded Systems, IoT, Artificial Intelligence, Signal Processing,</strong> and <strong style="color:var(--green)">GNSS Security</strong>.</p>
+      <p class="about-text">I enjoy transforming engineering ideas into real-world solutions through hardware and software integration — from ESP32 firmware to machine learning classifiers running in real-time on embedded hardware.</p>
+    </div>
+    <div>
+      <div class="glass about-card">
+        <h3>🎓 Education</h3>
+        <div class="edu-item">
+          <div class="edu-name">Sri Ramakrishna Engineering College</div>
+          <div class="edu-sub">B.E. Electronics &amp; Communication Engineering</div>
+          <div class="edu-sub">Anna University · Coimbatore</div>
+          <span class="edu-badge">Graduating 2026</span>
+        </div>
+        <div style="margin-top:16px">
+          <h3>📍 Location</h3>
+          <div class="edu-sub" style="margin-top:4px">Coimbatore, Tamil Nadu, India</div>
+        </div>
+        <div style="margin-top:16px">
+          <h3>🎯 Interests</h3>
+          <div class="proj-tags" style="margin-top:8px">
+            <span class="tag">GNSS Security</span>
+            <span class="tag">Embedded AI</span>
+            <span class="tag">IoT Systems</span>
+            <span class="tag">Signal Processing</span>
+            <span class="tag">Real-Time Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// skills</div>
+  <h2 class="section-title">Technical Arsenal</h2>
+  <div class="skills-grid">
+    <div class="glass skill-cat">
+      <h3>Programming</h3>
+      <div class="skill-item"><div class="skill-label"><span>C</span><span style="color:var(--blue)">95%</span></div><div class="skill-bar"><div class="skill-fill bar-blue" data-w="95" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Embedded C</span><span style="color:var(--blue)">90%</span></div><div class="skill-bar"><div class="skill-fill bar-blue" data-w="90" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Python</span><span style="color:var(--blue)">85%</span></div><div class="skill-bar"><div class="skill-fill bar-blue" data-w="85" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Java</span><span style="color:var(--blue)">70%</span></div><div class="skill-bar"><div class="skill-fill bar-blue" data-w="70" style="width:0"></div></div></div>
+    </div>
+    <div class="glass skill-cat">
+      <h3>Embedded &amp; IoT</h3>
+      <div class="skill-item"><div class="skill-label"><span>ESP32</span><span style="color:var(--green)">92%</span></div><div class="skill-bar"><div class="skill-fill bar-green" data-w="92" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>MSP430</span><span style="color:var(--green)">80%</span></div><div class="skill-bar"><div class="skill-fill bar-green" data-w="80" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Sensor Interfacing</span><span style="color:var(--green)">88%</span></div><div class="skill-bar"><div class="skill-fill bar-green" data-w="88" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Real-Time Systems</span><span style="color:var(--green)">82%</span></div><div class="skill-bar"><div class="skill-fill bar-green" data-w="82" style="width:0"></div></div></div>
+    </div>
+    <div class="glass skill-cat">
+      <h3>Tools &amp; EDA</h3>
+      <div class="skill-item"><div class="skill-label"><span>MATLAB</span><span style="color:var(--blue)">78%</span></div><div class="skill-bar"><div class="skill-fill bar-blue" data-w="78" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Arduino IDE</span><span style="color:var(--blue)">90%</span></div><div class="skill-bar"><div class="skill-fill bar-blue" data-w="90" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Cadence</span><span style="color:var(--blue)">72%</span></div><div class="skill-bar"><div class="skill-fill bar-blue" data-w="72" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>Proteus / KEIL</span><span style="color:var(--blue)">75%</span></div><div class="skill-bar"><div class="skill-fill bar-blue" data-w="75" style="width:0"></div></div></div>
+    </div>
+    <div class="glass skill-cat">
+      <h3>ML &amp; Cloud</h3>
+      <div class="skill-item"><div class="skill-label"><span>Scikit-learn / RF</span><span style="color:var(--green)">82%</span></div><div class="skill-bar"><div class="skill-fill bar-green" data-w="82" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>LSTM / ARIMA</span><span style="color:var(--green)">70%</span></div><div class="skill-bar"><div class="skill-fill bar-green" data-w="70" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>AWS Basics</span><span style="color:var(--green)">65%</span></div><div class="skill-bar"><div class="skill-fill bar-green" data-w="65" style="width:0"></div></div></div>
+      <div class="skill-item"><div class="skill-label"><span>IoT Core</span><span style="color:var(--green)">70%</span></div><div class="skill-bar"><div class="skill-fill bar-green" data-w="70" style="width:0"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// projects</div>
+  <h2 class="section-title">What I've Built</h2>
+  <div class="projects-grid">
+    <div class="glass proj-card">
+      <div class="proj-icon">👁️</div>
+      <div class="proj-title">Non-Contact IOP Measurement System</div>
+      <p class="proj-desc">A glaucoma screening system using acoustic stimulation, infrared sensing, and ESP32-based signal processing. Enables early detection of glaucoma without physical contact.</p>
+      <div class="proj-tags">
+        <span class="tag">ESP32</span><span class="tag">Infrared</span><span class="tag">Signal Processing</span><span class="tag">Medical IoT</span>
+      </div>
+      <div class="proj-links">
+        <a href="https://github.com/Yogesh-77" target="_blank" class="btn btn-outline" style="font-size:11px;padding:6px 14px">⌥ GitHub</a>
+      </div>
+    </div>
+    <div class="glass proj-card">
+      <div class="proj-icon">🌫️</div>
+      <div class="proj-title">IoT Air Quality Monitoring &amp; Prediction</div>
+      <p class="proj-desc">Real-time AQI monitoring and forecasting using IoT sensors with ARIMA statistical modelling and LSTM deep learning for accurate multi-step predictions.</p>
+      <div class="proj-tags">
+        <span class="tag">ESP32</span><span class="tag">ARIMA</span><span class="tag">LSTM</span><span class="tag">AWS IoT</span><span class="tag">AQI</span>
+      </div>
+      <div class="proj-links">
+        <a href="https://github.com/Yogesh-77" target="_blank" class="btn btn-outline" style="font-size:11px;padding:6px 14px">⌥ GitHub</a>
+      </div>
+    </div>
+    <div class="glass proj-card" style="border-color:rgba(0,212,255,0.35)">
+      <div class="proj-icon" style="background:rgba(0,212,255,0.15)">🛰️</div>
+      <div class="proj-title">AI-Driven GNSS Anti-Spoofing &amp; Anti-Jamming</div>
+      <p class="proj-desc">Embedded security system using ESP32 GNSS receiver, dual-polarised signals, Random Forest classifier, SSE anomaly detection, and real-time web dashboard. Published research (under review).</p>
+      <div class="proj-tags">
+        <span class="tag">ESP32</span><span class="tag">Random Forest</span><span class="tag">GNSS</span><span class="tag">SVM</span><span class="tag">ML</span><span class="tag">Dashboard</span>
+      </div>
+      <div class="proj-links">
+        <a href="https://github.com/Yogesh-77" target="_blank" class="btn btn-outline" style="font-size:11px;padding:6px 14px">⌥ GitHub</a>
+        <span class="tag" style="color:var(--green);border-color:rgba(0,255,136,0.3)">📄 Paper Under Review</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-label">// research</div>
+  <h2 class="section-title">Research Work</h2>
+  <div class="research-timeline">
+    <div class="research-item">
+      <h3>🛰️ AI-Driven GNSS Anti-Spoofing &amp; Anti-Jamming System</h3>
+      <p>Developing an intelligent GNSS attack detection system using statistical methods and machine learning classifiers. The system achieves real-time spoofing and jamming detection using an ESP32-based GNSS receiver. Random Forest classifier selected as the optimal model after benchmarking against Decision Tree and SVM.</p>
+      <div class="research-topics">
+        <span class="topic-badge">GNSS Security</span>
+        <span class="topic-badge">Signal Processing</span>
+        <span class="topic-badge">AI Detection</span>
+        <span class="topic-badge">Embedded Intelligence</span>
+        <span class="topic-badge">Random Forest</span>
+        <span class="topic-badge">SSE Anomaly Detection</span>
+      </div>
+    </div>
+    <div class="research-item">
+      <h3>📡 Supervisor: Dr. S. Jayanthy, M.E., Ph.D.</h3>
+      <p>Professor and Dean-Academics, Department of Electronics and Communication Engineering, Sri Ramakrishna Engineering College, Coimbatore — April 2026.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// experience</div>
+  <h2 class="section-title">Industry Exposure</h2>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-date">INTERNSHIP</div>
+      <div class="exp-role">Southern Railway</div>
+      <div class="exp-org">Government of India · Railway Division</div>
+      <p style="color:var(--muted);font-size:12px;margin-bottom:10px">Studied signalling infrastructure, relay systems, and track circuit mechanisms that ensure safe railway operations across the network.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Railway Signaling</span>
+        <span class="exp-tag">Relay Systems</span>
+        <span class="exp-tag">Track Circuits</span>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot" style="border-color:var(--green)"></div>
+      <div class="exp-date">INTERNSHIP</div>
+      <div class="exp-role">NLC India Limited</div>
+      <div class="exp-org">Government of India · Neyveli Lignite Corporation</div>
+      <p style="color:var(--muted);font-size:12px;margin-bottom:10px">Gained hands-on exposure to industrial telecommunication infrastructure, switching systems, and large-scale telecom network management.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Industrial Telecom</span>
+        <span class="exp-tag">Switching Systems</span>
+        <span class="exp-tag">Telecom Networks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">// achievements</div>
+  <h2 class="section-title">Milestones</h2>
+  <div class="ach-grid">
+    <div class="glass ach-card">
+      <div class="ach-icon">🏆</div>
+      <div class="ach-title">Smart India Hackathon 2024</div>
+      <div class="ach-sub">National-level innovation hackathon participant</div>
+    </div>
+    <div class="glass ach-card">
+      <div class="ach-icon">💡</div>
+      <div class="ach-title">SREC Innovate</div>
+      <div class="ach-sub">College-level innovation competition</div>
+    </div>
+    <div class="glass ach-card">
+      <div class="ach-icon">📄</div>
+      <div class="ach-title">Research Publication</div>
+      <div class="ach-sub">GNSS Anti-Spoofing paper — under review</div>
+    </div>
+    <div class="glass ach-card">
+      <div class="ach-icon">🔬</div>
+      <div class="ach-title">TI MSPM0 Workshop</div>
+      <div class="ach-sub">Texas Instruments microcontroller training</div>
+    </div>
+  </div>
+</section>
+
+<!-- GITHUB -->
+<section id="github">
+  <div class="section-label">// github analytics</div>
+  <h2 class="section-title">Code Activity</h2>
+  <div class="github-stats">
+    <div class="glass gh-stat"><div class="gh-num">25+</div><div class="gh-label">Repositories</div></div>
+    <div class="glass gh-stat"><div class="gh-num">3</div><div class="gh-label">Major Projects</div></div>
+    <div class="glass gh-stat"><div class="gh-num">2026</div><div class="gh-label">Active Since</div></div>
+    <div class="glass gh-stat"><div class="gh-num">🔥</div><div class="gh-label">Streak Active</div></div>
+  </div>
+  <div class="glass" style="padding:1.5rem">
+    <div style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:12px">MOST USED LANGUAGES</div>
+    <div class="lang-grid">
+      <div class="lang-badge"><div class="lang-dot" style="background:#555555"></div>C</div>
+      <div class="lang-badge"><div class="lang-dot" style="background:#3572A5"></div>Python</div>
+      <div class="lang-badge"><div class="lang-dot" style="background:#f1e05a"></div>JavaScript</div>
+      <div class="lang-badge"><div class="lang-dot" style="background:#b07219"></div>Java</div>
+      <div class="lang-badge"><div class="lang-dot" style="background:#e34c26"></div>HTML/CSS</div>
+      <div class="lang-badge"><div class="lang-dot" style="background:#00d4ff"></div>Embedded C</div>
+    </div>
+    <div style="margin-top:16px">
+      <a href="https://github.com/Yogesh-77" target="_blank" class="btn btn-outline" style="font-size:12px">⌥ Visit GitHub Profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section id="search">
+  <div class="section-label">// ai search</div>
+  <h2 class="section-title">Search About Me</h2>
+  <div class="search-suggestions">
+    <button class="suggest-btn" onclick="doSearch('Who is Yogesh?')">Who is Yogesh?</button>
+    <button class="suggest-btn" onclick="doSearch('What projects has he done?')">Projects?</button>
+    <button class="suggest-btn" onclick="doSearch('What are his skills?')">Skills?</button>
+    <button class="suggest-btn" onclick="doSearch('How can I contact him?')">Contact?</button>
+    <button class="suggest-btn" onclick="doSearch('What research is he doing?')">Research?</button>
+  </div>
+  <div class="search-wrap">
+    <input type="text" class="search-input" id="search-input" placeholder="Ask anything about Yogesh..." onkeydown="if(event.key==='Enter')doSearch(this.value)">
+    <span class="search-icon">⌕</span>
+  </div>
+  <div class="search-result" id="search-result">
+    <span style="color:var(--muted)">→ Type a question or click a suggestion above...</span>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section id="chat">
+  <div class="section-label">// yogi ai</div>
+  <h2 class="section-title">Chat with Yogi AI</h2>
+  <div class="chat-box">
+    <div class="chat-header">
+      <div class="chat-avatar">Y</div>
+      <div>
+        <div class="chat-name">Yogi AI</div>
+        <div class="chat-status">● Online — Ask me about Yogesh</div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg bot">
+        <div class="chat-avatar" style="width:26px;height:26px;font-size:10px;flex-shrink:0">Y</div>
+        <div class="msg-bubble">Hey! 👋 I'm Yogi AI, Yogesh's personal assistant. Ask me anything — his projects, skills, research, or how to get in touch!</div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" class="chat-input" id="chat-input" placeholder="Ask about Yogesh..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">Send →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// contact</div>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="contact-grid">
+    <div>
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" class="form-control" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-control" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea class="form-control" rows="4" placeholder="What's on your mind?"></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="handleSend(this)">⚡ Send Message</button>
+    </div>
+    <div class="social-list">
+      <a href="https://github.com/Yogesh-77" target="_blank" class="social-item glass">
+        <div class="social-icon si-github">⌥</div>
+        <div><div style="font-size:13px">GitHub</div><small>Yogesh-77</small></div>
+      </a>
+      <a href="https://linkedin.com/in/yogesh-sivakumar-00a7ab225" target="_blank" class="social-item glass">
+        <div class="social-icon si-linkedin">in</div>
+        <div><div style="font-size:13px">LinkedIn</div><small>yogesh-sivakumar</small></div>
+      </a>
+      <a href="mailto:sivakumarkyogesh@gmail.com" class="social-item glass">
+        <div class="social-icon si-email">@</div>
+        <div><div style="font-size:13px">Email</div><small>sivakumarkyogesh@gmail.com</small></div>
+      </a>
+      <div class="social-item glass" style="cursor:default">
+        <div class="social-icon si-location">📍</div>
+        <div><div style="font-size:13px">Location</div><small>Coimbatore, Tamil Nadu, India</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="waveform" id="waveform"></div>
+  <div class="footer-quote">"<span>Translate Theory Into Practice</span>"</div>
+  <div class="footer-copy">© 2026 Yogesh S S · Built with ⚡ &amp; ☕</div>
+</footer>
+
+<!-- ENGINEER MODE -->
+<div id="engineer-mode">
+  <div class="em-title">⚡ ENGINEER MODE ACTIVATED</div>
+  <div class="em-sub">KONAMI CODE ACCEPTED — SYSTEM OVERRIDE</div>
+  <div class="em-canvas-wrap">
+    <canvas id="em-canvas" width="340" height="200"></canvas>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:2rem">
+    <div class="glass" style="padding:10px 20px;text-align:center">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:1px">CPU</div>
+      <div id="em-cpu" style="font-size:22px;font-weight:700;color:var(--green)">78%</div>
+    </div>
+    <div class="glass" style="padding:10px 20px;text-align:center">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:1px">SATS TRACKED</div>
+      <div id="em-sats" style="font-size:22px;font-weight:700;color:var(--blue)">12</div>
+    </div>
+    <div class="glass" style="padding:10px 20px;text-align:center">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:1px">GNSS STATUS</div>
+      <div style="font-size:14px;font-weight:700;color:var(--green)">SECURED ✓</div>
+    </div>
+    <div class="glass" style="padding:10px 20px;text-align:center">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:1px">SIGNAL</div>
+      <div id="em-snr" style="font-size:22px;font-weight:700;color:var(--blue)">42dB</div>
+    </div>
+  </div>
+  <button class="em-close" onclick="document.getElementById('engineer-mode').classList.remove('active')">✕ EXIT ENGINEER MODE</button>
+</div>
+
+<script>
+// PARTICLES
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+function mkParticle(){
+  return{
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,
+    r:Math.random()*1.5+0.5,
+    a:Math.random()*0.6+0.1,
+    c:Math.random()>0.5?'0,212,255':'0,255,136'
+  }
+}
+for(let i=0;i<120;i++)particles.push(mkParticle());
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.c},${p.a})`;
+    ctx.fill();
+  });
+  particles.forEach((p,i)=>{
+    particles.slice(i+1).forEach(q=>{
+      const d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<100){
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle=`rgba(0,212,255,${0.08*(1-d/100)})`;
+        ctx.lineWidth=0.5;ctx.stroke();
+      }
+    });
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// VIEWER COUNT using persistent storage
+async function loadViewers(){
+  try{
+    let result;
+    try{result=await window.storage.get('viewers_yogesh',true)}catch(e){result=null}
+    let count=(result?parseInt(result.value)||0:0)+1;
+    await window.storage.set('viewers_yogesh',String(count),true);
+    document.getElementById('viewer-count').textContent=count;
+  }catch(e){
+    document.getElementById('viewer-count').textContent='—';
+  }
+}
+loadViewers();
+
+// SKILL BARS animation
+setTimeout(()=>{
+  document.querySelectorAll('.skill-fill').forEach(el=>{
+    el.style.width=el.dataset.w+'%';
+  });
+},800);
+
+// WAVEFORM
+const wf=document.getElementById('waveform');
+for(let i=0;i<24;i++){
+  const b=document.createElement('div');
+  b.className='wave-bar';
+  const h=4+Math.random()*28;
+  b.style.height=h+'px';
+  b.style.animationDelay=(i*0.08)+'s';
+  b.style.animationDuration=(0.8+Math.random()*0.6)+'s';
+  wf.appendChild(b);
+}
+
+// KNOWLEDGE BASE
+const KB={
+  who:['Who is Yogesh','who is','about yogesh','tell me about'],
+  projects:['project','build','made','created','work'],
+  skills:['skill','know','technologies','stack','programming','language'],
+  contact:['contact','reach','email','linkedin','social','connect'],
+  research:['research','gnss','paper','publication','study'],
+  education:['education','college','study','degree','cgpa','university'],
+  experience:['internship','experience','railway','nlc','work'],
+  achievements:['achievement','award','hackathon','win','accomplish'],
+};
+const ANSWERS={
+  who:`🧑‍💻 Yogesh S S is an Electronics and Communication Engineering student at Sri Ramakrishna Engineering College, Coimbatore. He specialises in Embedded Systems, IoT, GNSS Security, and AI/ML for signal processing. His motto: "Design. Code. Innovate."`,
+  projects:`⚙️ Yogesh has built 3 major projects:\n\n1. 🛰️ AI-Driven GNSS Anti-Spoofing & Anti-Jamming — ESP32 + Random Forest + real-time dashboard (paper under review)\n2. 🌫️ IoT Air Quality Monitoring — ARIMA + LSTM forecasting with live AQI tracking\n3. 👁️ Non-Contact IOP Measurement — Glaucoma screening using acoustic + IR sensing on ESP32`,
+  skills:`💡 Yogesh's technical skills include:\n• Languages: C, Embedded C, Python, Java\n• Embedded: ESP32, MSP430, Sensor Interfacing, Real-Time Systems\n• Tools: MATLAB, Arduino IDE, Cadence, Proteus, KEIL\n• ML: Random Forest, SVM, LSTM, ARIMA, Decision Trees\n• Cloud: AWS Basics, IoT Core`,
+  contact:`📬 You can reach Yogesh via:\n• Email: sivakumarkyogesh@gmail.com\n• GitHub: github.com/Yogesh-77\n• LinkedIn: linkedin.com/in/yogesh-sivakumar-00a7ab225\n• Location: Coimbatore, Tamil Nadu, India`,
+  research:`🛰️ Yogesh is currently researching AI-Driven GNSS Anti-Spoofing & Anti-Jamming. His system uses ESP32 GNSS receivers, SSE anomaly detection, and Random Forest classification to detect spoofing/jamming attacks in real time. A research paper is currently under review. Supervisor: Dr. S. Jayanthy, SREC.`,
+  education:`🎓 Yogesh is pursuing B.E. in Electronics and Communication Engineering at Sri Ramakrishna Engineering College (SREC), Coimbatore — affiliated to Anna University, Chennai. Expected graduation: 2026.`,
+  experience:`🏭 Yogesh has completed two internships:\n1. Southern Railway — Railway Signaling, Relay Systems, Track Circuits\n2. NLC India Limited — Industrial Telecommunications, Switching Systems, Telecom Networks`,
+  achievements:`🏆 Yogesh's achievements:\n• Smart India Hackathon 2024 — National level\n• SREC Innovate — College innovation competition\n• Research Publication — GNSS paper under review\n• Texas Instruments MSPM0 Workshop`,
+};
+function classify(q){
+  const ql=q.toLowerCase();
+  for(const[k,kws]of Object.entries(KB)){
+    if(kws.some(w=>ql.includes(w)))return k;
+  }
+  return null;
+}
+function doSearch(q){
+  document.getElementById('search-input').value=q;
+  const k=classify(q);
+  const el=document.getElementById('search-result');
+  if(k&&ANSWERS[k]){
+    el.innerHTML='<span style="color:var(--blue)">→ Found:</span><br><br>'+ANSWERS[k].replace(/\n/g,'<br>');
+  }else{
+    el.innerHTML='<span style="color:var(--muted)">→ I don\'t have specific info on that. Try: "Who is Yogesh?", "What are his skills?", or "How can I contact him?"</span>';
+  }
+}
+
+// YOGI AI CHAT
+function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const q=inp.value.trim();if(!q)return;
+  const msgs=document.getElementById('chat-messages');
+  msgs.innerHTML+=`<div class="msg user"><div class="msg-bubble">${q}</div></div>`;
+  inp.value='';
+  setTimeout(()=>{
+    const k=classify(q);
+    const ans=k&&ANSWERS[k]?ANSWERS[k]:"I'm not sure about that specifically! Try asking about Yogesh's projects, skills, research, or contact details. 😊";
+    msgs.innerHTML+=`<div class="msg bot"><div class="chat-avatar" style="width:26px;height:26px;font-size:10px;flex-shrink:0">Y</div><div class="msg-bubble">${ans.replace(/\n/g,'<br>')}</div></div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+  },600);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+// CONTACT
+function handleSend(btn){
+  btn.textContent='✓ Sent!';
+  btn.style.background='var(--green)';
+  setTimeout(()=>{btn.textContent='⚡ Send Message';btn.style.background=''},3000);
+}
+
+// KONAMI CODE
+const KONAMI=[38,38,40,40,37,39,37,39,66,65];
+let ki=0;
+document.addEventListener('keydown',e=>{
+  if(e.keyCode===KONAMI[ki]){ki++;if(ki===KONAMI.length){ki=0;activateEngineerMode()}}else{ki=0}
+});
+function activateEngineerMode(){
+  document.getElementById('engineer-mode').classList.add('active');
+  startEngineerCanvas();
+  setInterval(()=>{
+    document.getElementById('em-cpu').textContent=Math.floor(60+Math.random()*35)+'%';
+    document.getElementById('em-sats').textContent=Math.floor(9+Math.random()*6);
+    document.getElementById('em-snr').textContent=Math.floor(35+Math.random()*15)+'dB';
+  },1200);
+}
+function startEngineerCanvas(){
+  const c=document.getElementById('em-canvas');
+  const x=c.getContext('2d');
+  const W=c.width,H=c.height;
+  let t=0;
+  function drawSats(){
+    x.clearRect(0,0,W,H);
+    x.fillStyle='rgba(5,10,18,0.9)';x.fillRect(0,0,W,H);
+    const cx=W/2,cy=H/2,r=70;
+    x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);
+    x.strokeStyle='rgba(0,212,255,0.3)';x.lineWidth=1;x.stroke();
+    x.beginPath();x.arc(cx,cy,r*0.6,0,Math.PI*2);
+    x.strokeStyle='rgba(0,255,136,0.2)';x.stroke();
+    x.beginPath();x.arc(cx,cy,6,0,Math.PI*2);
+    x.fillStyle='var(--blue)';x.fill();
+    x.fillStyle='rgba(0,212,255,0.6)';
+    x.font='9px Space Mono,monospace';
+    const sats=[0,1,2,3,4,5,6,7];
+    sats.forEach((s,i)=>{
+      const a=t*0.5+i*(Math.PI*2/sats.length);
+      const ri=r*(0.5+0.5*(i%2));
+      const sx=cx+Math.cos(a)*ri,sy=cy+Math.sin(a)*ri;
+      x.beginPath();x.arc(sx,sy,3,0,Math.PI*2);
+      x.fillStyle=i%3===0?'#00ff88':'#00d4ff';x.fill();
+      x.fillStyle='rgba(0,212,255,0.5)';
+      x.fillText('SAT'+(i+1),sx+5,sy-5);
+      x.beginPath();x.moveTo(cx,cy);x.lineTo(sx,sy);
+      x.strokeStyle='rgba(0,212,255,0.08)';x.lineWidth=0.5;x.stroke();
+    });
+    t+=0.02;
+    if(document.getElementById('engineer-mode').classList.contains('active'))
+      requestAnimationFrame(drawSats);
+  }
+  drawSats();
+}
+</script>
+</body>
+</html>
